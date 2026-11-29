@@ -1,0 +1,33 @@
+.coffee-garden{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.coffee-plant{position:absolute;top:-40px;width:180px;height:180px;object-fit:contain;opacity:.78;filter:drop-shadow(3px 7px 6px #24331830);transform-origin:50% 50%;animation:plant-sway 9s ease-in-out infinite alternate}
+.plant-left{left:-40px}
+.plant-right{right:-40px;--mirror:-1;animation-delay:-4s}
+@keyframes plant-sway{from{transform:scaleX(var(--mirror,1)) rotate(88deg)}to{transform:scaleX(var(--mirror,1)) rotate(92deg)}}
+.bean-field{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.coffee-seed{position:absolute;left:var(--origin-x);top:65px;width:var(--size);height:var(--size);margin-left:calc(var(--size) / -2);opacity:0;animation:seed-journey var(--duration) var(--delay) linear infinite;will-change:transform;filter:blur(0)}
+.coffee-seed>span{position:absolute;inset:0;display:block;background-position:center;background-size:contain;background-repeat:no-repeat;animation-duration:var(--duration);animation-delay:var(--delay);animation-timing-function:linear;animation-iteration-count:infinite}
+/* Fruit falls from the overhead branches, peels and darkens as it descends. */
+@keyframes seed-journey{
+  0%{transform:translate3d(0,-10px,0) rotate(var(--turn)) scale(.7);opacity:0;filter:blur(0)}
+  4%{opacity:.9;filter:blur(0)}
+  12%{transform:translate3d(var(--drop-x),6vh,0) rotate(calc(var(--turn) + 25deg)) scale(.8);opacity:.9;filter:blur(0)}
+  18%{transform:translate3d(var(--drift-one),13vh,0) rotate(calc(var(--turn) + 40deg)) scale(.85);filter:blur(0)}
+  40%{transform:translate3d(var(--drift-two),35vh,0) rotate(calc(var(--turn) + 90deg)) scale(.95);opacity:.8;filter:blur(0)}
+  68%{transform:translate3d(var(--drift-three),65vh,0) rotate(calc(var(--turn) + 145deg)) scale(1);opacity:.85;filter:blur(.6px)}
+  88%{transform:translate3d(var(--finish-x),84vh,0) rotate(calc(var(--turn) + 185deg)) scale(1.08);opacity:.85;filter:blur(1.4px)}
+  100%{transform:translate3d(var(--finish-x),105vh,0) rotate(calc(var(--turn) + 220deg)) scale(1.12);opacity:0;filter:blur(2px)}
+}
+.seed-cherry{border-radius:46% 50% 48% 50%;background:radial-gradient(ellipse at 30% 25%,#c1ce7d 0%,#819331 30%,#47601a 68%,#2c4215 100%);box-shadow:inset -2px -2px 3px #263d2350;animation-name:cherry-peel}
+.seed-cherry::after{content:'';position:absolute;width:55%;height:2px;top:48%;left:24%;background:#bac17470;transform:rotate(-46deg);border-radius:50%}
+@keyframes cherry-peel{0%,17%{opacity:1;transform:scale(.8)}23%{opacity:.8;transform:scale(1)}29%,100%{opacity:0;transform:scale(1.1)}}
+.seed-green{background-image:url('./bean-green.webp');animation-name:green-stage}
+@keyframes green-stage{0%,19%{opacity:0}25%,43%{opacity:1}55%,100%{opacity:0}}
+.seed-light{background-image:url('./bean-3d.webp');filter:brightness(1.65) saturate(.72);animation-name:light-stage}
+@keyframes light-stage{0%,41%{opacity:0}52%,61%{opacity:1}74%,100%{opacity:0}}
+.seed-dark{background-image:url('./bean-3d.webp');animation-name:dark-stage}
+@keyframes dark-stage{0%,60%{opacity:0;filter:brightness(1.3)}74%{opacity:1;filter:brightness(1)}100%{opacity:1;filter:brightness(.72)}}
+.coffee-seed .seed-husk-left,.coffee-seed .seed-husk-right{inset:8% 45% 8% 5%;border-radius:85% 20% 20% 85%;background:linear-gradient(100deg,#7b8d38,#bac277 55%,#e1c48e);opacity:0;animation-name:husk-left}
+.coffee-seed .seed-husk-right{inset:8% 5% 8% 45%;border-radius:20% 85% 85% 20%;animation-name:husk-right}
+@keyframes husk-left{0%,18%{opacity:0;transform:translate(0,0) rotate(0)}21%{opacity:.9}29%{opacity:.65;transform:translate(-25px,25px) rotate(-70deg)}36%,100%{opacity:0;transform:translate(-42px,75px) rotate(-120deg)}}
+@keyframes husk-right{0%,18%{opacity:0;transform:translate(0,0) rotate(0)}21%{opacity:.9}29%{opacity:.65;transform:translate(25px,28px) rotate(70deg)}36%,100%{opacity:0;transform:translate(42px,80px) rotate(120deg)}}
+@media(max-width:380px){.coffee-plant{width:155px;height:155px;top:-35px}.plant-left{left:-35px}.plant-right{right:-35px}.coffee-seed{top:52px}}
