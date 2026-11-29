@@ -1,3 +1,4 @@
+@font-face{font-family:OmdaRuqaa;src:url('./ArefRuqaa-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Omda;src:url('./NotoSansArabic-Regular.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Omda;src:url('./NotoSansArabic-Bold.woff') format('woff');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
@@ -10,7 +11,7 @@ main{width:min(100%,520px);margin-inline:auto;padding:14px 22px 18px;position:re
 .year{display:flex;justify-content:center;align-items:center;gap:9px;margin:6px 0 0;color:#69412c;font-weight:700;letter-spacing:.12em;font-size:14px}
 .year::before,.year::after{content:'';width:24px;height:1px;background:#bb9066}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.bio{color:#503726;max-width:440px;margin:7px auto 16px;padding-inline:4px;text-wrap:pretty;font-size:16px;line-height:1.7}
+.bio{color:#503726;max-width:440px;margin:7px auto 16px;padding-inline:4px;text-wrap:pretty;font-family:OmdaRuqaa,serif;font-weight:400;font-size:22px;line-height:1.8}
 .row,details{margin:12px 0;border:1px solid #79513b;border-radius:18px;background:linear-gradient(155deg,#775039 0%,#563425 40%,#43271d 100%);color:#fff3e3;box-shadow:inset 0 1px 0 #ffdec16b,inset 0 -2px 0 #321c15,0 5px 0 #321c15,0 8px 0 #b99a7b,0 13px 19px #50302025;position:relative}
 .row,summary{display:grid;grid-template-columns:minmax(42px,1fr) auto minmax(42px,1fr);align-items:center;gap:7px;min-height:56px;padding:7px 14px;border-radius:18px;text-align:center;font-weight:700}
 summary{cursor:pointer;list-style:none;transition:background .2s}
