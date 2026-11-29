@@ -32,9 +32,10 @@ function updateFlight(seed) {
   const height = window.innerHeight;
   const profile = profiles.get(seed);
   const { route } = profile;
-  const inset = Math.min(68, width * .17);
-  const origin = (profile.index % 2 === 0 ? inset : width - inset) + route.originShift;
-  const startY = width <= 380 ? 52 : 65;
+  const left = profile.index % 2 === 0;
+  const plant = document.querySelector(left ? '.plant-left' : '.plant-right').getBoundingClientRect();
+  const origin = (left ? plant.left + plant.width * .72 : plant.right - plant.width * .72) + route.originShift;
+  const startY = plant.top + plant.height * .63;
   const destination = width * route.destination;
   const amplitude = Math.min(110, width * route.amplitude);
   const frames = Array.from({ length: 81 }, (_, frame) => {
@@ -43,8 +44,8 @@ function updateFlight(seed) {
     const drift = t * t * (3 - 2 * t);
     const sway = Math.sin(t * Math.PI * 2 * route.frequency + route.phase) * amplitude;
     const flutter = Math.sin(t * Math.PI * 6 + route.phase) * amplitude * .3;
-    const x = Math.max(10, Math.min(width - 10, origin + (destination - origin) * drift + (sway + flutter) * envelope));
-    const y = startY - 10 + (height + 90 - startY) * Math.pow(t, 1.05);
+    const x = Math.max(32, Math.min(width - 32, origin + (destination - origin) * drift + (sway + flutter) * envelope));
+    const y = startY - 10 + (height - 70 - startY) * Math.pow(t, 1.05);
     const turn = profile.turn + route.spin * t + Math.sin(t * Math.PI * 4) * 15;
     return { offset: t, transform: `translate3d(${x}px,${y}px,0) rotate(${turn}deg) scale(${.7 + t * .42})` };
   });

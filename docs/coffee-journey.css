@@ -1,7 +1,7 @@
 .coffee-garden{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.coffee-plant{position:absolute;top:-40px;width:180px;height:180px;object-fit:contain;opacity:.78;filter:drop-shadow(3px 7px 6px #24331830);transform-origin:50% 50%;animation:plant-sway 9s ease-in-out infinite alternate}
-.plant-left{left:-40px}
-.plant-right{right:-40px;--mirror:-1;animation-delay:-4s}
+.coffee-plant{position:absolute;top:max(10px,env(safe-area-inset-top,0px));width:clamp(90px,25vw,150px);height:auto;aspect-ratio:1;object-fit:contain;opacity:.78;filter:drop-shadow(3px 7px 6px #24331830);transform-origin:50% 50%;animation:plant-sway 9s ease-in-out infinite alternate}
+.plant-left{left:max(10px,env(safe-area-inset-left,0px))}
+.plant-right{right:max(10px,env(safe-area-inset-right,0px));--mirror:-1;animation-delay:-4s}
 @keyframes plant-sway{from{transform:scaleX(var(--mirror,1)) rotate(88deg)}to{transform:scaleX(var(--mirror,1)) rotate(92deg)}}
 .bean-field{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 .coffee-seed{position:absolute;left:0;top:0;width:var(--size);height:var(--size);margin-left:calc(var(--size) / -2);opacity:0;animation:seed-journey var(--duration) var(--delay) linear infinite;will-change:transform;filter:blur(0)}
@@ -28,4 +28,3 @@
 .coffee-seed .seed-husk-right{inset:8% 5% 8% 45%;border-radius:20% 85% 85% 20%;animation-name:husk-right}
 @keyframes husk-left{0%,18%{opacity:0;transform:translate(0,0) rotate(0)}21%{opacity:.9}29%{opacity:.65;transform:translate(-25px,25px) rotate(-70deg)}36%,100%{opacity:0;transform:translate(-42px,75px) rotate(-120deg)}}
 @keyframes husk-right{0%,18%{opacity:0;transform:translate(0,0) rotate(0)}21%{opacity:.9}29%{opacity:.65;transform:translate(25px,28px) rotate(70deg)}36%,100%{opacity:0;transform:translate(42px,80px) rotate(120deg)}}
-@media(max-width:380px){.coffee-plant{width:155px;height:155px;top:-35px}.plant-left{left:-35px}.plant-right{right:-35px}}
