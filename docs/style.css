@@ -12,7 +12,7 @@ main{width:min(100%,520px);margin-inline:auto;padding:14px 22px 18px;position:re
 .year::before,.year::after{content:'';width:24px;height:1px;background:#bb9066}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .bio{color:#503726;max-width:440px;margin:7px auto 16px;padding-inline:4px;text-wrap:pretty;font-family:OmdaRuqaa,serif;font-weight:400;font-size:22px;line-height:1.8}
-.row,details{margin:12px 0;border:1px solid #79513b;border-radius:18px;background:linear-gradient(155deg,#775039 0%,#563425 40%,#43271d 100%);color:#fff3e3;box-shadow:inset 0 1px 0 #ffdec16b,inset 0 -2px 0 #321c15,0 5px 0 #321c15,0 8px 0 #b99a7b,0 13px 19px #50302025;position:relative}
+.row,details{margin:12px 0;border:1px solid #b98f6e99;border-radius:18px;background:linear-gradient(155deg,rgba(119,80,57,.68) 0%,rgba(86,52,37,.73) 40%,rgba(67,39,29,.78) 100%);-webkit-backdrop-filter:blur(4px) saturate(115%);backdrop-filter:blur(4px) saturate(115%);color:#fff3e3;box-shadow:inset 0 1px 0 #ffe7cb99,inset 0 -2px 0 #321c1580,0 5px 0 #321c15bf,0 8px 0 #b99a7bb3,0 13px 19px #50302029;position:relative}
 .row,summary{display:grid;grid-template-columns:minmax(42px,1fr) auto minmax(42px,1fr);align-items:center;gap:7px;min-height:56px;padding:7px 14px;border-radius:18px;text-align:center;font-weight:700}
 summary{cursor:pointer;list-style:none;transition:background .2s}
 summary::-webkit-details-marker{display:none}
@@ -23,8 +23,8 @@ details[open] summary::after{transform:rotate(225deg)}
 .icon svg{width:20px;height:20px}
 .web,.branch{text-decoration:none}
 .web{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
-.web:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:inset 0 1px 0 #ffdec16b,inset 0 -2px 0 #321c15,0 8px 0 #321c15,0 11px 0 #d5b99c,0 17px 24px #50302030}
-.web:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ffdec16b,0 1px 0 #321c15,0 4px 8px #50302025}
+.web:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:inset 0 1px 0 #ffe7cb99,inset 0 -2px 0 #321c1580,0 8px 0 #321c15bf,0 11px 0 #b99a7bb3,0 17px 24px #50302030}
+.web:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ffe7cb99,0 1px 0 #321c15bf,0 4px 8px #50302025}
 summary:hover{background:#ffffff0b}
 summary:active{background:#00000012}
 .branch{display:grid;grid-template-columns:44px 1fr 28px;align-items:center;gap:10px;margin:0 14px;padding:14px 0;border-top:1px solid #ffffff26;color:inherit;text-align:right;transition:background .2s}
