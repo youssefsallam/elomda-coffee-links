@@ -1,45 +1,62 @@
 const field = document.querySelector('.bean-field');
-const logo = document.querySelector('.logo');
 const seeds = [];
-const fragment = document.createDocumentFragment();
+const flights = new Map();
+const profiles = new Map();
+const random = (min, max) => min + Math.random() * (max - min);
+
+function newRoute() {
+  return { originShift: random(-18, 18), destination: random(.06, .94), amplitude: random(.09, .25), frequency: random(.8, 1.9), phase: random(0, Math.PI * 2), spin: random(-320, 320) };
+}
 
 // Stagger every stage so the entire journey is already visible on arrival.
-for (let index = 0; index < 18; index += 1) {
+for (let index = 0; index < 30; index += 1) {
   const seed = document.createElement('i');
   seed.className = 'coffee-seed';
-  const duration = 23 + (index % 5) * 1.6;
+  const duration = random(22, 32);
+  const delay = -duration * ((index * 11 + 3) % 31) / 31;
   seed.style.setProperty('--duration', `${duration}s`);
-  seed.style.setProperty('--delay', `${-duration * ((index * 7 + 3) % 19) / 19}s`);
-  seed.style.setProperty('--size', `${25 + (index % 4) * 5}px`);
-  seed.style.setProperty('--turn', `${index * 43 - 80}deg`);
+  seed.style.setProperty('--delay', `${delay}s`);
+  seed.style.setProperty('--size', `${random(25, 40)}px`);
   for (const stage of ['cherry', 'green', 'light', 'dark', 'husk-left', 'husk-right']) {
     const layer = document.createElement('span');
     layer.className = `seed-${stage}`;
     seed.append(layer);
   }
+  profiles.set(seed, { index, duration, delay, turn: random(-180, 180), route: newRoute() });
   seeds.push(seed);
-  fragment.append(seed);
+  field.append(seed);
 }
-field.append(fragment);
 
-function positionJourneys() {
+function updateFlight(seed) {
   const width = document.documentElement.clientWidth;
-  const logoBounds = logo.getBoundingClientRect();
-  const originInset = Math.min(68, width * 0.17);
-  seeds.forEach((seed, index) => {
-    const left = index % 2 === 0;
-    const variation = ((index * 13) % 27) - 13;
-    const origin = left ? originInset : width - originInset;
-    const target = left ? logoBounds.left - 35 - variation : logoBounds.right + 18 + variation;
-    const drift = target - origin;
-    seed.style.setProperty('--origin-x', `${origin}px`);
-    seed.style.setProperty('--drop-x', `${(left ? 1 : -1) * (10 + index % 8)}px`);
-    seed.style.setProperty('--drift-one', `${drift * 0.15}px`);
-    seed.style.setProperty('--drift-two', `${drift * 0.5}px`);
-    seed.style.setProperty('--drift-three', `${drift * 0.88}px`);
-    seed.style.setProperty('--finish-x', `${drift}px`);
+  const height = window.innerHeight;
+  const profile = profiles.get(seed);
+  const { route } = profile;
+  const inset = Math.min(68, width * .17);
+  const origin = (profile.index % 2 === 0 ? inset : width - inset) + route.originShift;
+  const startY = width <= 380 ? 52 : 65;
+  const destination = width * route.destination;
+  const amplitude = Math.min(110, width * route.amplitude);
+  const frames = Array.from({ length: 81 }, (_, frame) => {
+    const t = frame / 80;
+    const envelope = Math.sin(Math.PI * t);
+    const drift = t * t * (3 - 2 * t);
+    const sway = Math.sin(t * Math.PI * 2 * route.frequency + route.phase) * amplitude;
+    const flutter = Math.sin(t * Math.PI * 6 + route.phase) * amplitude * .3;
+    const x = Math.max(10, Math.min(width - 10, origin + (destination - origin) * drift + (sway + flutter) * envelope));
+    const y = startY - 10 + (height + 90 - startY) * Math.pow(t, 1.05);
+    const turn = profile.turn + route.spin * t + Math.sin(t * Math.PI * 4) * 15;
+    return { offset: t, transform: `translate3d(${x}px,${y}px,0) rotate(${turn}deg) scale(${.7 + t * .42})` };
   });
+  const existing = flights.get(seed);
+  if (existing) existing.effect.setKeyframes(frames);
+  else flights.set(seed, seed.animate(frames, { duration: profile.duration * 1000, delay: profile.delay * 1000, iterations: Infinity, easing: 'linear' }));
 }
 
-positionJourneys();
-window.addEventListener('resize', positionJourneys, { passive: true });
+seeds.forEach(updateFlight);
+window.addEventListener('resize', () => seeds.forEach(updateFlight), { passive: true });
+field.addEventListener('animationiteration', event => {
+  if (event.animationName !== 'seed-journey' || !profiles.has(event.target)) return;
+  profiles.get(event.target).route = newRoute();
+  updateFlight(event.target);
+});
