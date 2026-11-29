@@ -33,4 +33,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #e08b39;outline-offset:2
 
 @font-face{font-family:Omda;src:url('./NotoSansArabic-Regular.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Omda;src:url('./NotoSansArabic-Bold.woff') format('woff');font-weight:700;font-display:swap}
-@font-face{font-family:Display;src:url('./NotoNaskhArabic-Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Display;src:url('./NotoNaskhArabic-Bold.woff') format('woff');font-weight:700;font-display:swap}.arrow{font-size:0;position:relative}
+.arrow:before,.arrow:after{content:"";position:absolute}
+.arrow:before{width:12px;height:2px;background:currentColor;transform:rotate(-45deg)}
+.arrow:after{width:7px;height:7px;border-top:2px solid;border-right:2px solid;transform:translate(2px,-2px)}
